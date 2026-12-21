@@ -133,9 +133,6 @@ class WallpaperBridge(private val context: Context) {
         val token = activeToken ?: return
         val wm = wallpaperManager ?: return
         runCatching { wm.setWallpaperOffsets(token, currentX, currentY) }
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-            runCatching { wm.setWallpaperZoomOut(token, currentZoom) }
-        }
     }
 
     private fun readCurrentColors(): WallpaperThemeHints {

@@ -14,8 +14,7 @@ class WidgetRecordStore(
         context.getSharedPreferences(prefsName, Context.MODE_PRIVATE)
 
     fun saveRecords(records: List<HostedWidgetRecord>) {
-        val serialized = records.joinToString("
-") { r ->
+        val serialized = records.joinToString("\n") { r ->
             listOf(
                 escape(r.instanceId),
                 r.appWidgetId.toString(),
@@ -37,8 +36,7 @@ class WidgetRecordStore(
     fun loadRecords(): List<HostedWidgetRecord> {
         val raw = prefs.getString(KEY_RECORDS, "").orEmpty()
         if (raw.isBlank()) return emptyList()
-        return raw.split('
-').mapNotNull { line ->
+        return raw.split('\n').mapNotNull { line ->
             val parts = line.split('|')
             if (parts.size < 12) return@mapNotNull null
             val resize = runCatching { WidgetResizeMode.valueOf(parts[9]) }
@@ -71,12 +69,10 @@ class WidgetRecordStore(
     }
 
     private fun escape(s: String): String =
-        s.replace("\", "\\").replace("|", "%7C").replace("
-", "%0A")
+        s.replace("\\", "\\\\").replace("|", "%7C").replace("\n", "%0A")
 
     private fun unescape(s: String): String =
-        s.replace("%0A", "
-").replace("%7C", "|").replace("\\", "\")
+        s.replace("%0A", "\n").replace("%7C", "|").replace("\\\\", "\\")
 
     private companion object {
         const val KEY_RECORDS = "records_v1"

@@ -44,12 +44,13 @@ class RefreshRateCoordinator(
         override fun onDisplayChanged(displayId: Int) = reevaluate()
     }
 
-    private val thermalListener: Any? = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+    private val thermalListener: PowerManager.OnThermalStatusChangedListener? =
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
         PowerManager.OnThermalStatusChangedListener { status ->
             currentThermal = mapThermalStatus(status)
             reevaluate()
         }
-    } else null
+        } else null
 
     fun registerSystemListeners() {
         displayManager.registerDisplayListener(displayListener, mainHandler)

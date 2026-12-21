@@ -88,7 +88,7 @@ class WidgetProviderCatalog(
     fun buildConfigureIntent(appWidgetId: Int, configureActivityComponent: String): Intent? {
         val component = ComponentName.unflattenFromString(configureActivityComponent) ?: return null
         return Intent(AppWidgetManager.ACTION_APPWIDGET_CONFIGURE).apply {
-            component = component
+            setComponent(component)
             putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, appWidgetId)
         }
     }

@@ -87,18 +87,15 @@ class SystemBarsController {
             NavigationBarMode.AUTO_WALLPAPER_CONTRAST -> {
                 controller.show(WindowInsetsCompat.Type.navigationBars())
                 controller.isAppearanceLightNavigationBars = wallpaperHints.supportsDarkText
-                controller.isNavigationBarContrastEnforced = false
             }
             NavigationBarMode.GESTURE_TRANSPARENT -> {
                 controller.show(WindowInsetsCompat.Type.navigationBars())
-                controller.isNavigationBarContrastEnforced = false
             }
             NavigationBarMode.HIDDEN_STICKY -> {
                 controller.hide(WindowInsetsCompat.Type.navigationBars())
             }
             NavigationBarMode.TRANSLUCENT -> {
                 controller.show(WindowInsetsCompat.Type.navigationBars())
-                controller.isNavigationBarContrastEnforced = true
             }
         }
     }
