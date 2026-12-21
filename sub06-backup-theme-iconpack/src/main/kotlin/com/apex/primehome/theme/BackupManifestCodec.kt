@@ -12,8 +12,7 @@ object BackupManifestCodec {
             val sortedEntries = sec.entries.toSortedMap().entries.joinToString("\n") { (k, v) ->
                 "${escape(k)}=${escape(v)}"
             }
-            "[section:${escape(sec.sectionId)}]
-$sortedEntries"
+            "[section:${escape(sec.sectionId)}]\n$sortedEntries"
         }
 
     fun computeSha256Hex(payload: String): String {

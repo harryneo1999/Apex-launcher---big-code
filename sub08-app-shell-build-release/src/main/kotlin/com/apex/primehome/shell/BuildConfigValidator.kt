@@ -19,7 +19,7 @@ object BuildConfigValidator {
         if (meta.versionName.isBlank()) errors += "versionName must not be blank"
         if (meta.minSdk < 28) errors += "minSdk must be >= 28 for modern LauncherApps/widget support"
         if (meta.targetSdk < meta.minSdk) errors += "targetSdk must be >= minSdk"
-        if (!meta.applicationId.matches(Regex("[a-z][a-z0-9_]*(\.[a-z][a-z0-9_]*)+"))) {
+        if (!meta.applicationId.matches(Regex("[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)+"))) {
             errors += "applicationId is not a valid Java/Android package name"
         }
 

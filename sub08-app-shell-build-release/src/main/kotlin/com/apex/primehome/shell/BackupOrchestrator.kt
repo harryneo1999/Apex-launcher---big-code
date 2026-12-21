@@ -34,8 +34,7 @@ class BackupOrchestrator {
             val rows = sec.entries.toSortedMap().entries.joinToString("\n") { (k, v) ->
                 "${escape(k)}=${escape(v)}"
             }
-            "[${escape(sec.sectionId)}]
-$rows"
+            "[${escape(sec.sectionId)}]\n$rows"
         }
         val sha = sha256Hex(canonical)
         val envelope = buildString {

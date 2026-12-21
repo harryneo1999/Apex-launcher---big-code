@@ -45,7 +45,7 @@ class ShortcutDispatcher(
                 packageName = info.`package`,
                 id = info.id,
                 shortLabel = info.shortLabel?.toString().orEmpty(),
-                isDisabled = info.isDisabled,
+                isDisabled = !info.isEnabled,
                 isPinned = info.isPinned,
                 user = info.userHandle
             )

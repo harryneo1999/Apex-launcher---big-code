@@ -145,7 +145,7 @@ class BackupArchiveManager(
     }
 
     private fun validateEntryName(name: String): String {
-        if (name.isBlank() || name.startsWith("/") || name.startsWith("\") || name.contains("..")) {
+        if (name.isBlank() || name.startsWith("/") || name.startsWith("\\") || name.contains("..")) {
             throw IOException("Unsafe ZIP entry path: $name")
         }
         return name

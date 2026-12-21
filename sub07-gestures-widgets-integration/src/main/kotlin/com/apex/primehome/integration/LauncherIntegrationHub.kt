@@ -5,13 +5,12 @@ class LauncherIntegrationHub(
     private val widgetHostController: WidgetHostController? = null,
     private val bindingStore: GestureBindingStore? = null
 ) {
-    private val codec = bindingStore ?: GestureBindingStoreSupport
-
     fun exportGestureSection(): Map<String, String> {
         val entries = LinkedHashMap<String, String>()
         for ((trigger, binding) in gestureRouter.bindings.value) {
             if (!binding.enabled) continue
-            entries[trigger.name] = codec.encodeAction(binding.action)
+            entries[trigger.name] = bindingStore?.encodeAction(binding.action)
+                ?: GestureBindingStoreSupport.encodeAction(binding.action)
         }
         return entries
     }
@@ -21,7 +20,9 @@ class LauncherIntegrationHub(
         val next = gestureRouter.bindings.value.toMutableMap()
         for ((key, encoded) in entries) {
             val trigger = runCatching { GestureTrigger.valueOf(key.trim()) }.getOrNull() ?: continue
-            val action = codec.decodeAction(encoded.trim()) ?: continue
+            val action = bindingStore?.decodeAction(encoded.trim())
+                ?: GestureBindingStoreSupport.decodeAction(encoded.trim())
+            if (action == null) continue
             next[trigger] = GestureBinding(trigger = trigger, action = action, enabled = true)
             applied++
         }
