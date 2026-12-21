@@ -54,16 +54,20 @@ class RefreshRateCoordinator(
 
     fun registerSystemListeners() {
         displayManager.registerDisplayListener(displayListener, mainHandler)
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q && thermalListener is PowerManager.OnThermalStatusChangedListener) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            thermalListener?.let { listener ->
             currentThermal = mapThermalStatus(powerManager.currentThermalStatus)
-            runCatching { powerManager.addThermalStatusListener(thermalListener) }
+                runCatching { powerManager.addThermalStatusListener(listener) }
+            }
         }
     }
 
     fun unregisterSystemListeners() {
         displayManager.unregisterDisplayListener(displayListener)
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q && thermalListener is PowerManager.OnThermalStatusChangedListener) {
-            runCatching { powerManager.removeThermalStatusListener(thermalListener) }
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            thermalListener?.let { listener ->
+                runCatching { powerManager.removeThermalStatusListener(listener) }
+            }
         }
     }
 
