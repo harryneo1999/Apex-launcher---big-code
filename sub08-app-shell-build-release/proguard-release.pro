@@ -1,0 +1,4 @@
+-optimizationpasses 5
+-dontwarn android.appwidget.**
+-keep public class com.apex.primehome.shell.LauncherActivity
+-keepattributes SourceFile,LineNumberTable

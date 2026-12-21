@@ -1,0 +1,19 @@
+// Include from app/build.gradle.kts when keystore env vars are present.
+val keystorePath = System.getenv("APEX_KEYSTORE_PATH")
+val keystorePassword = System.getenv("APEX_KEYSTORE_PASSWORD")
+val keyAliasEnv = System.getenv("APEX_KEY_ALIAS")
+val keyPasswordEnv = System.getenv("APEX_KEY_PASSWORD")
+
+if (!keystorePath.isNullOrBlank() && !keystorePassword.isNullOrBlank()) {
+    android.signingConfigs.create("release") {
+        storeFile = file(keystorePath)
+        storePassword = keystorePassword
+        keyAlias = keyAliasEnv ?: "apex_release"
+        keyPassword = keyPasswordEnv ?: keystorePassword
+    }
+    android.buildTypes.getByName("release") {
+        signingConfig = android.signingConfigs.getByName("release")
+        isMinifyEnabled = true
+        isShrinkResources = true
+    }
+}

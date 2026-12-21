@@ -1,0 +1,3 @@
+-keep class com.apex.primehome.ApexPrimeApplication { *; }
+-keep class com.apex.primehome.shell.LauncherActivity { *; }
+-keepattributes SourceFile,LineNumberTable

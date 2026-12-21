@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="widget_default_padding">0dp</dimen>
+    <dimen name="widget_resize_handle_radius">8dp</dimen>
+    <dimen name="widget_resize_stroke_width">2dp</dimen>
+    <dimen name="widget_min_touch_target">48dp</dimen>
+</resources>

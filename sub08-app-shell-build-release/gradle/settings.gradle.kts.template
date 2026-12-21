@@ -1,0 +1,8 @@
+rootProject.name = "apex-primehome"
+
+include(
+    ":sub05-folders-app-drawer",
+    ":sub06-backup-theme-iconpack",
+    ":sub07-gestures-widgets-integration",
+    ":sub08-app-shell-build-release"
+)

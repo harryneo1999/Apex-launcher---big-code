@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="theme_accent_default">#FF67A3FF</color>
+    <color name="theme_surface_dark">#FF10141C</color>
+    <color name="theme_surface_amoled">#FF000000</color>
+    <color name="theme_surface_light">#FFF6F8FC</color>
+    <color name="theme_ring_selected">#FFFFFFFF</color>
+</resources>

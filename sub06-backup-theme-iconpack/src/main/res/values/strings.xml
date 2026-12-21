@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="backup_restore_success">Backup restored</string>
+    <string name="backup_checksum_mismatch">Backup checksum verification failed</string>
+    <string name="icon_pack_system_default">System default</string>
+</resources>

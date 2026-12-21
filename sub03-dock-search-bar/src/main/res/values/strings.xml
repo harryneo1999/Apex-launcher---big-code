@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dock_search_hint">Search apps, contacts, tools…</string>
+    <string name="dock_voice_search_cd">Voice search</string>
+    <string name="dock_lens_search_cd">Visual search</string>
+    <string name="dock_clear_search_cd">Clear search query</string>
+</resources>

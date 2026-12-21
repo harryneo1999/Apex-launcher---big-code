@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <declare-styleable name="CellLayoutView">
+        <attr name="desktopColumns" format="integer" />
+        <attr name="desktopRows" format="integer" />
+        <attr name="subgridEnabled" format="boolean" />
+    </declare-styleable>
+    <declare-styleable name="PageIndicatorView">
+        <attr name="indicatorStyle" format="enum">
+            <enum name="dots" value="0" />
+            <enum name="line" value="1" />
+            <enum name="pill" value="2" />
+            <enum name="none" value="3" />
+        </attr>
+    </declare-styleable>
+</resources>

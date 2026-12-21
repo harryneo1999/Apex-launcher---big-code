@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="drawer_tab_all">All</string>
+    <string name="drawer_tab_work">Work</string>
+    <string name="drawer_tab_recent">Recent</string>
+    <string name="drawer_search_hint">Filter apps…</string>
+    <string name="folder_default_name">Folder</string>
+    <string name="folder_locked_label">Locked folder</string>
+    <string name="folder_unlock_prompt">Authenticate to open folder</string>
+</resources>

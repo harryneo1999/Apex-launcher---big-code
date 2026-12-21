@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <declare-styleable name="GestureOverlayView">
+        <attr name="gestureTouchSlop" format="dimension" />
+        <attr name="gestureDebugVisuals" format="boolean" />
+    </declare-styleable>
+</resources>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="drawer_surface">#E612161E</color>
+    <color name="drawer_card_surface">#CC1D2330</color>
+    <color name="drawer_tab_active">#FFFFFFFF</color>
+    <color name="drawer_tab_inactive">#99DCE4F2</color>
+    <color name="drawer_accent">#FF67A3FF</color>
+    <color name="folder_ring_stroke">#4DFFFFFF</color>
+</resources>

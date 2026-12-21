@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="dock_surface_dark">#B8181B22</color>
+    <color name="dock_stroke_subtle">#30FFFFFF</color>
+    <color name="search_bar_surface">#CC1F2430</color>
+    <color name="search_bar_hint">#99E6ECF5</color>
+    <color name="search_accent">#67A3FF</color>
+</resources>

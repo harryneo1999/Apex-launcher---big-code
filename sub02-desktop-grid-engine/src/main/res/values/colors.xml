@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="grid_preview_valid_fill">#414CAF50</color>
+    <color name="grid_preview_valid_stroke">#D24CAF50</color>
+    <color name="grid_preview_merge_fill">#4BFFC107</color>
+    <color name="grid_preview_merge_stroke">#DCFFC107</color>
+    <color name="grid_preview_push_fill">#412196F3</color>
+    <color name="grid_preview_push_stroke">#D22196F3</color>
+    <color name="grid_preview_blocked_fill">#4BF44336</color>
+    <color name="grid_preview_blocked_stroke">#DCF44336</color>
+    <color name="page_indicator_active">#FFFFFF</color>
+    <color name="page_indicator_inactive">#69FFFFFF</color>
+</resources>

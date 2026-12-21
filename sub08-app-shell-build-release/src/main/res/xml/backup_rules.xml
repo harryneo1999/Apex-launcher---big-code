@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<full-backup-content>
+    <include domain="sharedpref" path="apex_drawer_policy.xml" />
+    <include domain="sharedpref" path="apex_folders_store.xml" />
+    <include domain="sharedpref" path="apex_drawer_history.xml" />
+    <include domain="sharedpref" path="apex_theme_policy.xml" />
+    <include domain="sharedpref" path="apex_gesture_bindings.xml" />
+    <include domain="sharedpref" path="apex_widget_placements.xml" />
+</full-backup-content>

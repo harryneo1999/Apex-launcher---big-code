@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="gesture_action_open_drawer">Open app drawer</string>
+    <string name="gesture_action_search">Open search</string>
+    <string name="gesture_action_notifications">Expand notifications</string>
+    <string name="widget_resize_invalid">Widget bounds outside grid</string>
+</resources>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="widget_resize_frame">#FF67A3FF</color>
+    <color name="widget_resize_scrim">#26000000</color>
+    <color name="widget_placeholder_surface">#CC1B202B</color>
+    <color name="widget_placeholder_text">#E6EDF5FF</color>
+</resources>

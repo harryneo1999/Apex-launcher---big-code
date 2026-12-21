@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="shell_app_name">Apex PrimeHome</string>
+    <string name="shell_status_ready">Home shell active</string>
+    <string name="shell_status_widgets">Widgets: %1$d | Packages: %2$d</string>
+    <string name="shell_backup_now">Backup</string>
+    <string name="shell_backup_exported">Backup exported (%1$s)</string>
+    <string name="shell_backup_failed">Backup operation failed: %1$s</string>
+    <string name="shell_channel_internal">internal</string>
+    <string name="shell_channel_beta">beta</string>
+    <string name="shell_channel_release">release</string>
+</resources>

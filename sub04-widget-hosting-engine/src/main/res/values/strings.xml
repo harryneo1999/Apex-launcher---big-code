@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_host_unavailable">Widget unavailable</string>
+    <string name="widget_resize_confirm">Apply size</string>
+    <string name="widget_resize_cancel">Cancel</string>
+</resources>

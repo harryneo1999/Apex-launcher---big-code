@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="dock_min_height">72dp</dimen>
+    <dimen name="dock_icon_size">48dp</dimen>
+    <dimen name="dock_label_text_size">11sp</dimen>
+    <dimen name="search_bar_height">52dp</dimen>
+    <dimen name="search_bar_icon_size">24dp</dimen>
+    <dimen name="search_bar_horizontal_margin">16dp</dimen>
+</resources>

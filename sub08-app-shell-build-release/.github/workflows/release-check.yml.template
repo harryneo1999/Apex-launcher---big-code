@@ -1,0 +1,21 @@
+name: Apex Shell Release Check
+
+on:
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v3
+      - name: Run unit tests & lint
+        run: ./gradlew :sub08-app-shell-build-release:testDebugUnitTest :sub08-app-shell-build-release:lintDebug
+      - name: Assemble release check
+        run: ./gradlew :sub08-app-shell-build-release:assembleRelease
