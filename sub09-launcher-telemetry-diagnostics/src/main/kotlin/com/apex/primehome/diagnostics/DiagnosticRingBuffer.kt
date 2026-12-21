@@ -39,6 +39,5 @@ class DiagnosticRingBuffer(
     fun snapshot(): List<DiagnosticEvent> = synchronized(lock) { entries.toList() }
     fun size(): Int = synchronized(lock) { entries.size }
     fun clear() = synchronized(lock) { entries.clear() }
-    fun toCanonicalDump(): String = snapshot().joinToString("
-") { it.toCanonicalLine() }
+    fun toCanonicalDump(): String = snapshot().joinToString("\n") { it.toCanonicalLine() }
 }

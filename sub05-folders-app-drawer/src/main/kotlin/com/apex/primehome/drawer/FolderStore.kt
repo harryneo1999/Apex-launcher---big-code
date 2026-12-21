@@ -39,8 +39,7 @@ class FolderStore(
     }
 
     private fun encode(folders: List<FolderRecord>): String =
-        folders.joinToString("
-") { folder ->
+        folders.joinToString("\n") { folder ->
             val itemsBlob = folder.items.joinToString(";") { item ->
                 listOf(
                     escape(item.id),
@@ -63,8 +62,7 @@ class FolderStore(
 
     private fun decode(raw: String): List<FolderRecord> {
         if (raw.isBlank()) return emptyList()
-        return raw.split('
-').mapNotNull { line ->
+        return raw.split('\n').mapNotNull { line ->
             val parts = line.split('|')
             if (parts.size < 6) return@mapNotNull null
             val cover = runCatching { FolderCoverStyle.valueOf(parts[2]) }
@@ -95,12 +93,10 @@ class FolderStore(
     }
 
     private fun escape(s: String): String =
-        s.replace("\", "\\").replace("|", "%7C").replace(";", "%3B").replace(",", "%2C").replace("
-", "%0A")
+        s.replace("\\", "\\\\").replace("|", "%7C").replace(";", "%3B").replace(",", "%2C").replace("\n", "%0A")
 
     private fun unescape(s: String): String =
-        s.replace("%0A", "
-").replace("%2C", ",").replace("%3B", ";").replace("%7C", "|").replace("\\", "\")
+        s.replace("%0A", "\n").replace("%2C", ",").replace("%3B", ";").replace("%7C", "|").replace("\\\\", "\\")
 
     private companion object {
         const val SCHEMA_VERSION = 1

@@ -30,8 +30,7 @@ class BackupArchiveManager(
 
             for (sec in bundle.sections) {
                 val safeId = sanitizeEntryName(sec.sectionId)
-                val content = sec.entries.toSortedMap().entries.joinToString("
-") { (k, v) ->
+                val content = sec.entries.toSortedMap().entries.joinToString("\n") { (k, v) ->
                     "${escape(k)}=${escape(v)}"
                 }
                 writeEntry(zip, "section_${safeId}.properties", content)
@@ -190,10 +189,8 @@ class BackupArchiveManager(
     }
 
     private fun escape(s: String): String =
-        s.replace("\", "\\").replace("=", "%3D").replace("
-", "%0A")
+        s.replace("\\", "\\\\").replace("=", "%3D").replace("\n", "%0A")
 
     private fun unescape(s: String): String =
-        s.replace("%0A", "
-").replace("%3D", "=").replace("\\", "\")
+        s.replace("%0A", "\n").replace("%3D", "=").replace("\\\\", "\\")
 }

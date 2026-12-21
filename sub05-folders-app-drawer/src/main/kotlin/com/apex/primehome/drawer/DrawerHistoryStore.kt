@@ -36,8 +36,7 @@ class DrawerHistoryStore(
     }
 
     fun saveCustomTabs(tabs: List<DrawerTabSpec>) {
-        val encoded = tabs.joinToString("
-") { t ->
+        val encoded = tabs.joinToString("\n") { t ->
             listOf(
                 escape(t.id),
                 escape(t.title),
@@ -54,8 +53,7 @@ class DrawerHistoryStore(
     fun loadCustomTabs(): List<DrawerTabSpec> {
         val raw = prefs.getString(KEY_CUSTOM_TABS, "").orEmpty()
         if (raw.isBlank()) return emptyList()
-        return raw.split('
-').mapNotNull { line ->
+        return raw.split('\n').mapNotNull { line ->
             val p = line.split('|')
             if (p.size < 7) return@mapNotNull null
             val cat = p[2].takeIf { it.isNotBlank() }?.let {
@@ -99,12 +97,10 @@ class DrawerHistoryStore(
     }
 
     private fun escape(s: String): String =
-        s.replace("\", "\\").replace("|", "%7C").replace("
-", "%0A")
+        s.replace("\\", "\\\\").replace("|", "%7C").replace("\n", "%0A")
 
     private fun unescape(s: String): String =
-        s.replace("%0A", "
-").replace("%7C", "|").replace("\\", "\")
+        s.replace("%0A", "\n").replace("%7C", "|").replace("\\\\", "\\")
 
     private companion object {
         const val KEY_HIDDEN = "hidden_apps"

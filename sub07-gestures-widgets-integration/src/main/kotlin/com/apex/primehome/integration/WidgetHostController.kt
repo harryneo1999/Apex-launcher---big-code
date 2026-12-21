@@ -279,8 +279,7 @@ class WidgetHostController(
         decode(prefs.getString(KEY_PLACEMENTS, "").orEmpty())
 
     private fun encode(list: List<WidgetPlacement>): String =
-        list.joinToString("
-") { p ->
+        list.joinToString("\n") { p ->
             listOf(
                 p.appWidgetId.toString(),
                 escape(p.providerPackage),
@@ -313,10 +312,8 @@ class WidgetHostController(
         }
     }
 
-    private fun escape(s: String): String = s.replace("\", "\\").replace("|", "%7C").replace("
-", "%0A")
-    private fun unescape(s: String): String = s.replace("%0A", "
-").replace("%7C", "|").replace("\\", "\")
+    private fun escape(s: String): String = s.replace("\\", "\\\\").replace("|", "%7C").replace("\n", "%0A")
+    private fun unescape(s: String): String = s.replace("%0A", "\n").replace("%7C", "|").replace("\\\\", "\\")
 
     companion object {
         const val DEFAULT_HOST_ID = 0x41505837

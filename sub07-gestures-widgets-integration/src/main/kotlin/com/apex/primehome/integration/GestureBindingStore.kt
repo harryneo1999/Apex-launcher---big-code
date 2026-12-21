@@ -13,8 +13,7 @@ class GestureBindingStore(
     fun saveBindings(bindings: Map<GestureTrigger, GestureBinding>) {
         val encoded = bindings.entries
             .sortedBy { it.key.ordinal }
-            .joinToString("
-") { (trigger, binding) ->
+            .joinToString("\n") { (trigger, binding) ->
                 listOf(
                     trigger.name,
                     binding.enabled.toString(),
@@ -100,12 +99,10 @@ class GestureBindingStore(
     }
 
     private fun escape(s: String): String =
-        s.replace("\", "\\").replace("|", "%7C").replace("
-", "%0A")
+        s.replace("\\", "\\\\").replace("|", "%7C").replace("\n", "%0A")
 
     private fun unescape(s: String): String =
-        s.replace("%0A", "
-").replace("%7C", "|").replace("\\", "\")
+        s.replace("%0A", "\n").replace("%7C", "|").replace("\\\\", "\\")
 
     companion object {
         const val SCHEMA_VERSION = 1

@@ -8,11 +8,8 @@ import java.security.MessageDigest
 object BackupManifestCodec {
 
     fun canonicalPayloadString(sections: List<BackupSectionPayload>): String =
-        sections.sortedBy { it.sectionId }.joinToString("
----
-") { sec ->
-            val sortedEntries = sec.entries.toSortedMap().entries.joinToString("
-") { (k, v) ->
+        sections.sortedBy { it.sectionId }.joinToString("\n---\n") { sec ->
+            val sortedEntries = sec.entries.toSortedMap().entries.joinToString("\n") { (k, v) ->
                 "${escape(k)}=${escape(v)}"
             }
             "[section:${escape(sec.sectionId)}]
@@ -48,6 +45,5 @@ $sortedEntries"
     }
 
     private fun escape(s: String): String =
-        s.replace("\", "\\").replace("=", "%3D").replace("
-", "%0A")
+        s.replace("\\", "\\\\").replace("=", "%3D").replace("\n", "%0A")
 }

@@ -30,11 +30,8 @@ data class ImportPlan(
 class BackupOrchestrator {
 
     fun buildEnvelope(sections: List<SectionSnapshot>): Pair<String, String> {
-        val canonical = sections.sortedBy { it.sectionId }.joinToString("
----
-") { sec ->
-            val rows = sec.entries.toSortedMap().entries.joinToString("
-") { (k, v) ->
+        val canonical = sections.sortedBy { it.sectionId }.joinToString("\n---\n") { sec ->
+            val rows = sec.entries.toSortedMap().entries.joinToString("\n") { (k, v) ->
                 "${escape(k)}=${escape(v)}"
             }
             "[${escape(sec.sectionId)}]
@@ -99,16 +96,13 @@ $rows"
             return ImportPlan(valid = false, sections = emptyList(), error = "Malformed backup envelope")
         }
 
-        val body = lines.subList(sepIndex, lines.size).joinToString("
-")
+        val body = lines.subList(sepIndex, lines.size).joinToString("\n")
         val actualSha = sha256Hex(body)
         if (!actualSha.equals(expectedSha, ignoreCase = true)) {
             return ImportPlan(valid = false, sections = emptyList(), error = "Checksum mismatch")
         }
 
-        val blocks = body.split("
----
-")
+        val blocks = body.split("\n---\n")
         val sections = ArrayList<SectionSnapshot>(blocks.size)
         for (block in blocks) {
             val blockLines = block.lines()
@@ -132,10 +126,8 @@ $rows"
     }
 
     private fun escape(s: String): String =
-        s.replace("\", "\\").replace("=", "%3D").replace("[", "%5B").replace("]", "%5D").replace("
-", "%0A")
+        s.replace("\\", "\\\\").replace("=", "%3D").replace("[", "%5B").replace("]", "%5D").replace("\n", "%0A")
 
     private fun unescape(s: String): String =
-        s.replace("%0A", "
-").replace("%5D", "]").replace("%5B", "[").replace("%3D", "=").replace("\\", "\")
+        s.replace("%0A", "\n").replace("%5D", "]").replace("%5B", "[").replace("%3D", "=").replace("\\\\", "\\")
 }

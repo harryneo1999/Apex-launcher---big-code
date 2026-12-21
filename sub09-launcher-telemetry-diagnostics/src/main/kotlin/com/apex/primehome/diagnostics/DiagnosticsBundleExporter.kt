@@ -82,8 +82,7 @@ $body"
         val lines = file.readText(Charsets.UTF_8).lines()
         val expected = lines.firstOrNull()?.removePrefix("sha256=")?.trim().orEmpty()
         if (expected.isBlank() || lines.size < 2) return false
-        val body = lines.drop(1).joinToString("
-")
+        val body = lines.drop(1).joinToString("\n")
         return sha256Hex(body).equals(expected, ignoreCase = true)
     }
 

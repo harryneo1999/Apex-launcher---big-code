@@ -36,8 +36,7 @@ class CrashCaptureController(
 
     override fun uncaughtException(t: Thread, e: Throwable) {
         val now = clockMs()
-        val safeStack = LogRedactor.sanitize(e.stackTraceToString().lines().take(40).joinToString("
-"), true)
+        val safeStack = LogRedactor.sanitize(e.stackTraceToString().lines().take(40).joinToString("\n"), true)
         ringBuffer.record(
             timestampMs = now,
             severity = DiagnosticSeverity.FATAL,
