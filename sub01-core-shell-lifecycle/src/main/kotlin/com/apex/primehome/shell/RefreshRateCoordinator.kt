@@ -79,18 +79,9 @@ class RefreshRateCoordinator(
         )
 
         val win = windowProvider() ?: return
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-            val compat = if (policy.preferHighestRefreshRate) {
-                Surface.FRAME_RATE_COMPATIBILITY_FIXED_SOURCE
-            } else {
-                Surface.FRAME_RATE_COMPATIBILITY_DEFAULT
-            }
-            runCatching { win.setFrameRate(chosen, compat) }
-        } else {
-            val attrs = win.attributes
-            attrs.preferredRefreshRate = chosen
-            win.attributes = attrs
-        }
+        val attrs = win.attributes
+        attrs.preferredRefreshRate = chosen
+        win.attributes = attrs
 
         _report.value = _report.value.copy(
             activeRefreshRateHz = chosen,
